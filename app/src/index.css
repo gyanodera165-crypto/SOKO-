@@ -1,0 +1,288 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────────────────────────────────────────────────────
+   Soko IQ · design tokens  (brand palette)
+     British Racing Green  #004225   (0 66 37)
+     Champagne Gold        #C6A366   (198 163 102)
+     Ivory                 #F8F7E6   (248 247 230)
+     Charcoal              #1D1D1D   (29 29 29)
+
+   Dark mode  = Charcoal surfaces + Ivory type.
+   Light mode = Ivory surfaces + Charcoal type.
+   Green and gold stay minimal in both: green only on the primary
+   button and positive moves, gold only on hairlines and small labels.
+
+   Colours are "R G B" triplets so Tailwind opacity modifiers work.
+   ─────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    color-scheme: light;
+    --c-bg: 248 247 230;        /* Ivory                    */
+    --c-panel: 252 251 241;     /* raised surface           */
+    --c-panel2: 239 237 216;    /* hover / selected         */
+    --c-line: 216 212 187;      /* hairlines                */
+    --c-ink: 29 29 29;          /* Charcoal text            */
+    --c-dim: 86 85 76;
+    --c-faint: 128 126 112;
+    --c-brand: 0 66 37;         /* British Racing Green     */
+    --c-gold: 134 103 46;       /* champagne, darkened for small text */
+    --c-up: 0 98 55;
+    --c-down: 163 45 38;
+    --c-warn: 134 103 46;
+
+    --gold-fill: 198 163 102;   /* Champagne Gold (decorative) */
+    --up: rgb(var(--c-up));
+    --down: rgb(var(--c-down));
+    --warn: rgb(var(--c-warn));
+    --live: rgb(var(--c-brand));
+    --radius: 0.375rem;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --c-bg: 29 29 29;           /* Charcoal                 */
+    --c-panel: 38 38 36;
+    --c-panel2: 49 49 46;
+    --c-line: 66 65 60;
+    --c-ink: 248 247 230;       /* Ivory text               */
+    --c-dim: 189 187 172;
+    --c-faint: 137 135 122;
+    --c-brand: 248 247 230;     /* primary emphasis = ivory */
+    --c-gold: 198 163 102;
+    --c-up: 133 201 158;
+    --c-down: 233 126 116;
+    --c-warn: 198 163 102;
+
+    --gold-fill: 198 163 102;
+  }
+}
+
+html {
+  background: rgb(var(--c-bg));
+  scroll-behavior: smooth;
+}
+
+body {
+  background: rgb(var(--c-bg));
+  color: rgb(var(--c-ink));
+  font-family: 'Montserrat', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.font-display {
+  font-family: 'Playfair Display', ui-serif, Georgia, serif;
+  letter-spacing: -0.012em;
+}
+
+.font-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* small uppercase caption used across the UI */
+.microlabel {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(var(--c-faint));
+}
+
+.hairline {
+  border-color: rgb(var(--c-line));
+}
+
+/* short champagne rule used as a quiet accent */
+.gold-rule {
+  display: block;
+  height: 1px;
+  width: 44px;
+  background: rgb(var(--gold-fill));
+}
+
+/* ── surfaces ───────────────────────────────────────────── */
+.card {
+  background: rgb(var(--c-panel));
+  border: 1px solid rgb(var(--c-line));
+  border-radius: 6px;
+}
+
+/* ── buttons ────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 3px;
+  padding: 0 1.5rem;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+.btn-primary {
+  background: rgb(var(--c-brand));
+  color: rgb(var(--c-bg));
+}
+.btn-primary:hover { opacity: 0.88; }
+.btn-ghost {
+  border: 1px solid rgb(var(--c-ink) / 0.35);
+  color: rgb(var(--c-ink));
+}
+.btn-ghost:hover { border-color: rgb(var(--gold-fill)); background: rgb(var(--c-panel2)); }
+
+/* selectable filter chip */
+.chip {
+  display: inline-flex;
+  min-height: 38px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgb(var(--c-line));
+  border-radius: 3px;
+  padding: 0 0.9rem;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgb(var(--c-dim));
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.chip:hover { border-color: rgb(var(--gold-fill)); color: rgb(var(--c-ink)); }
+.chip[aria-pressed='true'], .chip.is-on {
+  background: rgb(var(--c-ink));
+  border-color: rgb(var(--c-ink));
+  color: rgb(var(--c-bg));
+}
+
+
+/* small square label (replaces rounded pills) */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgb(var(--c-line));
+  border-radius: 2px;
+  padding: 2px 8px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--c-dim));
+}
+/* ticker symbol chip */
+.tick {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgb(var(--c-line));
+  border-radius: 2px;
+  padding: 3px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgb(var(--c-ink));
+}
+button.tick:hover { border-color: rgb(var(--c-ink) / 0.6); background: rgb(var(--c-panel2)); }
+/* quiet call-out: champagne rule on the left, nothing else */
+.note {
+  border-left: 2px solid rgb(var(--gold-fill));
+  background: rgb(var(--c-panel2) / 0.6);
+}
+/* text link with arrow */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--c-ink));
+  border-bottom: 1px solid rgb(var(--c-ink) / 0.35);
+  padding-bottom: 3px;
+  transition: border-color 0.2s ease;
+}
+.link-arrow:hover { border-color: rgb(var(--gold-fill)); }
+
+/* thin themed scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgb(var(--c-bg)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--c-line)); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-faint)); }
+
+:focus-visible {
+  outline: 2px solid rgb(var(--gold-fill));
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* live pulse dot */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.live-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
+
+/* ticker marquee */
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track { animation: ticker-scroll 60s linear infinite; }
+.ticker-track:hover { animation-play-state: paused; }
+
+/* gentle rise-in for pages / feed items */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise-in { animation: rise-in 0.5s cubic-bezier(0.22, 0.9, 0.3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track, .live-dot, .rise-in { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ── Hero stage: always dark, whichever theme the page is in ── */
+.stage {
+  --c-bg: 29 29 29;
+  --c-panel: 38 38 36;
+  --c-panel2: 49 49 46;
+  --c-line: 66 65 60;
+  --c-ink: 248 247 230;
+  --c-dim: 189 187 172;
+  --c-faint: 137 135 122;
+  --c-brand: 248 247 230;
+  --c-gold: 198 163 102;
+  --gold-fill: 198 163 102;
+  /* re-resolve the colour aliases inside the stage (needed by Tailwind 4 builds; harmless on 3) */
+  --color-bg: rgb(var(--c-bg)); --color-panel: rgb(var(--c-panel)); --color-panel2: rgb(var(--c-panel2));
+  --color-line: rgb(var(--c-line)); --color-ink: rgb(var(--c-ink)); --color-dim: rgb(var(--c-dim));
+  --color-faint: rgb(var(--c-faint)); --color-brand: rgb(var(--c-brand)); --color-gold: rgb(var(--c-gold));
+  color: rgb(var(--c-ink));
+  background:
+    radial-gradient(760px 460px at 80% 45%, rgb(0 66 37 / 0.38), transparent 68%),
+    radial-gradient(520px 300px at 18% 0%, rgb(248 247 230 / 0.05), transparent 70%),
+    rgb(var(--c-bg));
+  border: 1px solid rgb(248 247 230 / 0.08);
+  border-radius: 8px;
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.55);
+}
+.hero-title-fade {
+  background: linear-gradient(90deg, rgb(248 247 230), rgb(248 247 230 / 0.35));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-disc {
+  background: radial-gradient(circle at 34% 28%, #0d7a45 0%, #004225 58%, #002d19 100%);
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.float-y { animation: float-y 9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .float-y { animation: none; } }
